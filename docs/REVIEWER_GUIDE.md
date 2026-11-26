@@ -1,79 +1,74 @@
 # Reviewer guide
 
-CreatorJobs is a two-sided marketplace maintained by Guhan Purushothaman. This
-repository makes its source, tests, migrations, tradeoffs, and development history
-inspectable. It does not claim production customers, revenue, or capacity certification.
+CreatorJobs connects freelance creative talent with hiring teams. Use this
+walkthrough to see the application, then trace a workflow into its source and
+tests. All screenshots come from the local app with synthetic fixtures.
 
-## A ten-minute reading path
+## Product walkthrough
 
-1. Read the [overview](../README.md) and [architecture](ARCHITECTURE.md).
-2. Follow one job/application/conversation from component to API, service, and tests.
-3. Review a security repair and its regression evidence below.
-4. Inspect the [ledger](PRODUCTION_READINESS_EXECUTION.md) and
-   [handoff](PRODUCTION_READINESS_HANDOFF.md) for unfinished work.
+### Find a job and apply
 
-The [AI feature guide](AI_FEATURES.md) distinguishes implemented import, draft
-clarification, and brand enrichment from planned recruiter/talent assistance, with
-source and test links. The [early-access companion note](EARLY_ACCESS.md) links the
-public waitlist and explains why it is a separate application, not a marketplace demo.
+Talent can filter jobs by role, platform, and work arrangement. On a job detail
+page, an internal application can include portfolio links and answers to the
+recruiter's screening questions. Submitted applications appear in the talent
+workspace. [Job board preview](../README.md#creatorjobs)
 
-## Representative work
+### Review applications and coordinate hiring
 
-| Area | Source | Tests/evidence |
+Recruiters can group applications by stage in the Pipeline. The inbox shows
+a candidate's rate, experience, portfolio, and conversation alongside the job
+brief. Internal stages and notes are private to the recruiter. Shared outcomes
+are visible to both participants.
+
+![Recruiter inbox showing a candidate submission, portfolio items, interview controls, and private notes](screenshots/recruiter-workspace.png)
+
+### Prepare a job draft with Bea
+
+Recruiters can paste a job brief or supply a supported public URL. The import
+flow prepares a private draft. Bea asks focused questions about unresolved
+details before handing off to the Post Job editor for review and explicit
+publication. [AI feature guide](AI_FEATURES.md)
+
+![Draft Assistant showing a sample imported brief and a clarification question](screenshots/draft-assistant.png)
+
+*This screen uses a deterministic import fixture.*
+
+## Code reading path
+
+| Follow a workflow | Start in the UI and backend | Verify behavior |
 | --- | --- | --- |
-| Posting and reviewed AI drafts | [`PostJobPage.tsx`](../components/PostJobPage.tsx), [`job_import_service.py`](../backend/app/services/job_import_service.py) | [`integratedImportSearchRelease.test.mjs`](../tests/integratedImportSearchRelease.test.mjs), [`test_job_import_readiness.py`](../backend/tests/test_job_import_readiness.py) |
-| Two-party applications/messages | [`messaging_service.py`](../backend/app/services/messaging_service.py), [`ApplicationsWorkspace.tsx`](../components/you/ApplicationsWorkspace.tsx) | [`test_application_end_to_end.py`](../backend/tests/test_application_end_to_end.py), [`test_messaging.py`](../backend/tests/test_messaging.py) |
-| Shared visibility policy | [`account_state.py`](../backend/app/core/account_state.py), [`public_visibility.py`](../backend/app/repositories/public_visibility.py) | [`test_public_account_visibility.py`](../backend/tests/test_public_account_visibility.py) |
-| Email pause and durable intent | [`notifications/`](../backend/app/notifications/), [email architecture](NOTIFICATIONS.md) | [`test_email_production_pause.py`](../backend/tests/test_email_production_pause.py), [`test_email_outbox_worker.py`](../backend/tests/test_email_outbox_worker.py) |
-| Reproducible checks | [CI workflows](../.github/workflows/), [migration harness](../backend/scripts/test_interaction_status_postgres.sh) | [CI evidence limitations](../.github/workflows/README.md), [publication checkpoint](PORTFOLIO_PUBLICATION.md) |
+| Discover jobs | [Jobs page](../app/jobs/page.tsx) · [Jobs API](../backend/app/api/v1/routers/jobs.py) · [Search API](../backend/app/api/v1/routers/search.py) | [Search contracts](../tests/deepSearchContract.test.mjs) · [Public visibility tests](../backend/tests/test_public_account_visibility.py) |
+| Apply and manage candidates | [Applications workspace](../components/you/ApplicationsWorkspace.tsx) · [Messaging service](../backend/app/services/messaging_service.py) | [Application lifecycle](../backend/tests/test_application_end_to_end.py) · [Recruiter and talent browser tests](../tests/e2e/qa/qa-personas.spec.ts) |
+| Review and publish a draft | [Draft Assistant](../components/import-job/assistant/DraftAssistantCanvas.tsx) · [Post Job form](../components/PostJobPage.tsx) · [Import service](../backend/app/services/job_import_service.py) | [Import readiness tests](../backend/tests/test_job_import_readiness.py) · [Publish and reopen browser tests](../tests/e2e/qa/import-job-publish.spec.ts) |
 
-Commit `b675235` fixes public browse/search visibility for deletion-hidden accounts
-while retaining authorized private history. Its tests reproduced the original defect.
-Commit `28f9695` prevents disabled production email from consuming rows through mock
-success, with pause/resume and last-send-boundary tests. Neither change is relabeled
-as a complete production release.
+### Engineering decisions
 
-## Local product walkthrough
+- Public listing eligibility is applied before search counts, ranking, and
+  pagination. Authorized participants keep access to their private history.
+  [Visibility policy](../backend/app/repositories/public_visibility.py) · [Implementation commit](https://github.com/guhanp09/bytesized-careers/commit/b7c5744466458712486e70b51cbb2f2c07db00fe)
+- Email intent is saved with the domain transaction. When production delivery
+  is paused, the outbox keeps queued messages for later processing.
+  [Outbox design](NOTIFICATIONS.md) · [Pause and resume tests](../backend/tests/test_email_production_pause.py) · [Implementation commit](https://github.com/guhanp09/bytesized-careers/commit/0cef0842ff9c9fe09b6e768a6e755db00b9e944e)
 
-Follow [local setup](local-auth-testing.md) using synthetic data. Core workflows
-need no paid provider or hosted change.
+## Try the workflow locally
 
-1. Browse `/jobs`, `/talent`, and `/search`; open listing/profile details.
-2. Register separate recruiter and talent accounts in two browser profiles.
-   Verify each through the development-only `/dev/emails` page.
-3. As recruiter, create a job at `/post-job`, complete required fields/screening,
-   review the draft, and explicitly publish.
-4. As talent, submit that job's **internal** application. An external-link click
-   is not a submitted application.
-5. Inspect both participants' applications workspace, submitted answers,
-   conversation, and recruiter Pipeline.
-6. Edit a profile/portfolio, save a listing, and inspect the workspace state.
+Start both apps, seed sample listings, and verify two synthetic accounts
+through the local email inbox. [Local setup](local-auth-testing.md)
 
-AI processing can incur charges. Without configured provider access, demonstrate
-manual posting and inspect deterministic import tests; never label a fixture a live
-model result. The QA suite has controlled multi-role personas in its isolated local
-harness, not a public login backdoor. Do not expose it on the internet.
+1. In one browser profile, sign in as a recruiter. Create a job at `/post-job`,
+   add screening questions, and publish using the internal application option.
+2. In another browser profile, sign in as talent. Find the listing at `/jobs`
+   and submit an application with screening answers.
+3. Open `/applications` on both accounts. Review the submission in the recruiter
+   Pipeline and follow the conversation from both sides.
 
-## Verify history
+The manual flow works without provider credentials. The local QA harness provides
+fixed personas and deterministic import cases. [QA scenarios](../QA_PERSONA_TESTING.md) ·
+[Import fixture walkthrough](../tests/e2e/qa/import-visual-qa.spec.ts)
 
-```bash
-git log --graph --oneline --decorate -30
-git show b675235 --stat
-git show 28f9695 --stat
-git log --oneline -- backend/app/services/messaging_service.py
-git log --oneline -- backend/alembic/versions
-```
+## Continue reading
 
-All local branches were ancestors of the integration branch at publication
-preparation. Publishing that history preserves accepted work without making
-recovery/experimental branch names the main review experience. Commit metadata
-supports inspection; discussion of design decisions remains important for assessing
-an author's contribution.
-
-## Limitations
-
-The service is `NO-GO` for real-customer launch. Browser token isolation, complete
-invite/privacy journeys, worker reliability, production storage/shared realtime,
-capacity/recovery evidence, and operational/legal gates remain open. The ledger,
-not this abbreviated list, is authoritative. F1–F7 are proposed additions, not
-existing feature claims.
+- Request flow, persistence, and subsystem boundaries. [Architecture](ARCHITECTURE.md)
+- Current release gates and verification evidence. [Execution ledger](PRODUCTION_READINESS_EXECUTION.md) · [Engineering handoff](PRODUCTION_READINESS_HANDOFF.md)
+- Test recipes and their scope. [CI evidence](../.github/workflows/README.md)
+- Setup, operations, and historical design notes. [Documentation index](README.md)

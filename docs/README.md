@@ -1,53 +1,50 @@
 # Documentation index
 
-## Start here
+## Explore CreatorJobs
 
-- [Project overview](../README.md)
-- [Reviewer guide](REVIEWER_GUIDE.md): product walkthrough and code/test/history evidence.
-- [Architecture](ARCHITECTURE.md): responsibilities, flows, unfinished boundaries.
-- [AI features](AI_FEATURES.md): implemented import/assistant/enrichment, safeguards,
-  and separately labelled future recruiter/talent assistance.
-- [Early access companion](EARLY_ACCESS.md): public page, standalone waitlist, and
-  separate public source repository with private-data boundaries.
-- [Local setup](local-auth-testing.md): real-backend demo without hosted credentials.
-- [Contributing](../CONTRIBUTING.md) and [security](../SECURITY.md).
-- [Publication checkpoint](PORTFOLIO_PUBLICATION.md): exact checks and push status.
+- See the job board, recruiter workspace, and AI-assisted draft workflow. [Product walkthrough](REVIEWER_GUIDE.md#product-walkthrough)
+- Trace core workflows from the interface to backend services and tests. [Code reading path](REVIEWER_GUIDE.md#code-reading-path)
+- Understand request flow, persistence, and key design decisions. [Architecture](ARCHITECTURE.md)
+- Explore the separate ByteSized Careers waitlist. [Early-access project](EARLY_ACCESS.md)
 
-## Current engineering authority
+## Run and verify
 
-1. [Execution ledger](PRODUCTION_READINESS_EXECUTION.md): item status, dependencies,
-   acceptance requirements, resolving commits.
-2. [Handoff](PRODUCTION_READINESS_HANDOFF.md): latest checkpoint and exact evidence.
-   The top is current; older sections preserve historical results, not a new certificate.
-3. [Release roadmap](PRODUCTION_RELEASE_ROADMAP.md): R0–R11 completion waves and
-   optional F1–F7 recruiter/talent improvements.
+- Run the Next.js and FastAPI apps with a disposable database and synthetic data. [Local setup](local-auth-testing.md)
+- Find contribution and security reporting instructions. [Contributing](../CONTRIBUTING.md) · [Security](../SECURITY.md)
+- Review test configuration and published verification evidence. [CI workflows](../.github/workflows/README.md) · [Publication checkpoint](PORTFOLIO_PUBLICATION.md)
 
-`VALIDATED` describes the specified evidence, not universal launch readiness.
-Current release assessment: `NO-GO`.
+## Subsystem design
 
-## Subsystem references
-
+- [AI features and roadmap](AI_FEATURES.md)
+- [Job import workflow](AI_JOB_IMPORT_UNIFIED_FLOW.md)
+- [Notifications and email outbox](NOTIFICATIONS.md)
 - [Backend configuration](../backend/README.md)
-- [Notifications/email](NOTIFICATIONS.md)
-- [Unified AI import](AI_JOB_IMPORT_UNIFIED_FLOW.md)
-- [Outbound-fetch audit](PRODUCTION_READINESS_OUTBOUND_FETCH.md)
+- [Outbound fetch audit](PRODUCTION_READINESS_OUTBOUND_FETCH.md)
 - [Information architecture](CREATORJOBS_INFORMATION_ARCHITECTURE.md)
-- [CI evidence](../.github/workflows/README.md)
 
-## Operational plans
+## Release readiness
+
+CreatorJobs is pre-launch. The ledger records acceptance criteria and validation
+scope for each release gate.
+
+| Document | What it covers |
+| --- | --- |
+| [Execution ledger](PRODUCTION_READINESS_EXECUTION.md) | Open items, dependencies, and acceptance criteria |
+| [Engineering handoff](PRODUCTION_READINESS_HANDOFF.md) | Latest checkpoint and dated verification evidence |
+| [Release roadmap](PRODUCTION_RELEASE_ROADMAP.md) | Release milestones and proposed features |
+
+## Operations
 
 - [Incident response](INCIDENT_RESPONSE.md) and [tabletop](INCIDENT_TABLETOP.md)
 - [Credential rotation](CREDENTIAL_ROTATION.md)
 - [Alerts](OPERATIONS_ALERTS.md)
 - [Legal inventory](LEGAL_SURFACE_INVENTORY.md)
 
-Check each document's evidence status and environment restrictions before running
-commands. A runbook is not proof of a completed live restore, alert, or rotation.
+## Historical plans
 
-## Historical context
-
-Older plans remain for traceability. [Beta launch readiness](BETA_LAUNCH_READINESS.md),
-[post-beta roadmap](POST_BETA_ROADMAP.md), [early readiness](PRODUCTION_READINESS.md),
-and [deployment notes](../DEPLOYMENT.md) are **not current release authorization**.
-Do not use old staging/demo settings as a customer-production manifest. When
-documents conflict, consult the current ledger, handoff, and approved roadmap.
+Consult the release ledger for current decisions. Earlier planning documents
+record how the design and release process evolved.
+[Beta launch readiness](BETA_LAUNCH_READINESS.md) ·
+[Post-beta roadmap](POST_BETA_ROADMAP.md) ·
+[Early readiness](PRODUCTION_READINESS.md) ·
+[Deployment notes](../DEPLOYMENT.md)

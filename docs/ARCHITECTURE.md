@@ -1,7 +1,9 @@
 # Architecture
 
-This orients readers to the implemented system, not a completed production rollout.
-Open work is identified in the [execution ledger](PRODUCTION_READINESS_EXECUTION.md).
+Next.js handles presentation and session integration. FastAPI owns permissions
+and workflow transitions, and PostgreSQL holds persistent marketplace state.
+The execution ledger tracks remaining launch work.
+[Execution ledger](PRODUCTION_READINESS_EXECUTION.md)
 
 ## Responsibilities
 
@@ -22,14 +24,12 @@ frontend paths; it is not a second authoritative production store.
 
 ## Job creation and AI import
 
-```text
-Manual entry ───────────────────────────────────┐
-                                               ▼
-Text / public URL → private import → review → canonical job draft
-                                               │
-                                      validated Post Job flow
-                                               │
-                                      explicit user publication
+```mermaid
+flowchart LR
+    Source["Job text or public URL"] --> Import["Import and clarify"]
+    Import --> Draft["Private Post Job draft"]
+    Manual["Manual entry"] --> Draft
+    Draft --> Publish["Validate and publish"]
 ```
 
 Import source, decisions, attempts, and target draft have explicit state. Public
@@ -82,10 +82,12 @@ implicitly proven by SQL tests.
 
 ## Durable email intent
 
-```text
-Domain transaction → email_outbox → enabled worker → suppression/consent → provider
-                                      │
-                          production disabled: leave queued
+```mermaid
+flowchart LR
+    Action["Domain transaction"] --> Outbox["Email outbox"]
+    Outbox -->|Delivery enabled| Check["Check consent and suppression"]
+    Check --> Provider["Delivery provider"]
+    Outbox -->|Delivery paused| Queued["Keep queued mail"]
 ```
 
 Requests enqueue mail with their domain transaction instead of sending SMTP inline.
