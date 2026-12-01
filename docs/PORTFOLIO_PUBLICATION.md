@@ -45,8 +45,7 @@ instead of asserting that hosted CI has never run.
 
 ### Local connection
 
-The local branch remains `integration checkpoint` and tracks
-`portfolio/main`. `origin` still points to the unchanged `guhanp09/skizh` repository.
+At publication, the local integration worktree tracked `portfolio/main`. Its `origin` remote pointed to `guhanp09/skizh`.
 Branch-specific `pushRemote=portfolio` and an explicit `remote.portfolio.push`
 mapping send this integration branch to the new repository's `main`; a plain
 `git push --dry-run` confirmed the destination without touching `skizh`.

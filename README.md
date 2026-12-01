@@ -5,6 +5,8 @@ Video editors, thumbnail designers, and other creative specialists can find
 roles and apply with their portfolios. Hiring teams can publish job briefs,
 review applicants, and coordinate interviews in one workspace.
 
+CreatorJobs is in pre-launch development. The deployed [ByteSized Careers early-access app](https://bytesizedcareers.com/early-access) collects registrations through a separate product.
+
 [Product walkthrough](docs/REVIEWER_GUIDE.md#product-walkthrough) ·
 [Run locally](docs/local-auth-testing.md) ·
 [Browse the source](#repository-map)
