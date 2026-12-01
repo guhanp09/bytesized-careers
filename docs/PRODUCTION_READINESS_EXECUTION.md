@@ -4,8 +4,8 @@ This ledger translates the production-readiness audit into resumable implementat
 
 ## Ledger contract
 
-Current completion program: `PRODUCTION_RELEASE_ROADMAP.md` (approved 2026-09-23).
-The 2026-09-24 portfolio-publication task is recorded separately in
+Current completion program: `PRODUCTION_RELEASE_ROADMAP.md`.
+The portfolio-publication task is recorded separately in
 `PORTFOLIO_PUBLICATION.md`; publishing source does not validate a release item.
 The subsequent AI/early-access documentation checkpoint is in the handoff;
 `AI_FEATURES.md` maps implemented capabilities and R5/F6 plans without changing
@@ -21,7 +21,7 @@ Historical phase certification paragraphs do not certify later-discovered gaps. 
 below extend the audit without erasing accepted evidence. R0A is documentation/bounded
 baseline only; R0's complete route/service inventory and disposable infrastructure are ROAD-002.
 
-## Approved completion-wave additions (2026-09-23)
+## Approved completion-wave additions
 
 Mapping, atomic scope and acceptance detail live in the roadmap. Existing audit rows remain
 authoritative for R2/R3/R5/R6/R7/R8/R9/R10/R11 work already represented there. Each row below
@@ -58,7 +58,7 @@ rewriting or unsafe schema rollback. No item is resolved merely by appearing in 
 ## Original audit ledger (historical phase numbering preserved)
 
 - Source baseline: `2b616e1f239ffa5c0129be1da1b1324197d68650`
-- Working branch: `integration/import-and-messaging-2026-07-30`
+- Working branch: `integration checkpoint`
 - Launch target: invite-only, free, India-first beta with AI Job Import retained and made production-safe.
 - Allowed statuses: `NOT_STARTED`, `IN_PROGRESS`, `IMPLEMENTED`, `VALIDATED`, `BLOCKED_EXTERNAL`, `DEFERRED_WITH_RATIONALE`.
 - `VALIDATED` means the implementation and its required tests passed. Existing code alone is not validation.
@@ -118,7 +118,7 @@ Locally complete and certified. Every row below is `VALIDATED`; the certificatio
 | RATE-004 | HIGH | Request safety | None for body bounds; concurrency parts need RATE-001 | IN_PROGRESS | Body-size, timeout, concurrency, cancellation and recovery tests | NO | YES | Yes | Yes | Phase 3I closes the body-size half: a pure-ASGI `RequestBodyLimitMiddleware` bounds every inbound body before parsing, refusing an oversized declared `Content-Length` without reading a byte and counting streamed bytes so omitting the header buys nothing. Registered innermost so its 413 still carries CORS headers and `X-Request-ID`. Ceilings derived from evidence — 12 MiB for the two media endpoints (an 8 MiB banner is ~10.7 MiB as base64) and 2 MiB elsewhere — with exact-path policy so a crafted path cannot claim the larger allowance. Phase 3L closes OF-105 with application-level input/field ceilings, a 128 KiB decoded JSON ceiling, redirect refusal, proxy/cookie bypass, per-operation HTTP timeouts and a six-second whole-attempt deadline. Phase 3M closes OF-103/OF-104: both YouTube channels/videos callers now use one backend-only fixed-provider client with bounded selectors, strict 512 KiB decoded JSON, redirect/proxy refusal, whole-resolution deadlines, privacy-safe errors and narrow non-destructive OAuth reauthentication classification; the authenticated Next resolver has no key/provider network code and falls back to URL-derived identity. Phase 3N adds bounded non-queuing per-worker HTTP admission with cancellation/response-cleanup slot ownership and a separate bounded liveness reserve (RATE-004A validated). Phase 3O adds idle/cumulative incomplete-body receive deadlines and preserves 408/413 through the FastAPI parser (RATE-004B validated). Handler/DB deadlines and ingress/capacity validation remain, so RATE-004 stays IN_PROGRESS |
 | RATE-005 | CRITICAL | AI resource guards | RATE-001 | IN_PROGRESS | Per-user burst/daily/concurrency/input/cost guard tests | POSSIBLE | YES | Yes | Yes | Daily counter, authenticated burst limit and bounded input/output retained. 3Q fences stale cleanup; 3R aligns provider/lease deadlines; 3S adds cross-draft user admission; 3W adds shared rolling 30-day attempt admission through the existing atomic Redis limiter (AI-004A). Actual PostgreSQL contention, durable execution and production budget-history persistence remain unverified |
 
-Phase 3M–3P sub-ledger (2026-09-15): specific outbound/admission/body/database boundaries, not all of RATE-004. LAST full-backend run is Phase 3O: 7680 total = 7615 passed +65 skipped, zero failures/errors (exit0, parsed JUnit and independent collection). Phase 3P current collection is7704 (+24); focus195 passed/1 skip, compatibility92 passed; not a new full-suite execution. Real PostgreSQL timeout/recovery, handler and production ingress/capacity proof remain under RATE-004.
+Phase 3M–3P sub-ledger: specific outbound/admission/body/database boundaries, not all of RATE-004. LAST full-backend run is Phase 3O: 7680 total = 7615 passed +65 skipped, zero failures/errors (exit0, parsed JUnit and independent collection). Phase 3P current collection is7704 (+24); focus195 passed/1 skip, compatibility92 passed; not a new full-suite execution. Real PostgreSQL timeout/recovery, handler and production ingress/capacity proof remain under RATE-004.
 
 | ID | Severity | Phase | Subsystem | Dependencies | Status | Tests required / result | Migration | Infra | Blocks beta | Blocks unrestricted | Resolving commit |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -128,7 +128,7 @@ Phase 3M–3P sub-ledger (2026-09-15): specific outbound/admission/body/database
 | RATE-004B | HIGH | 3O | Incomplete-body receive deadlines | RATE-004A | VALIDATED | 17 added body regressions plus 2 configuration cases; focus 214 passed/1 existing skip; full backend 7615 passed/65 skipped; Node 1297/1297; build/TSC/lint/Ruff green; real-backend browser matrix 42/42. No handler/commit cancellation timeout imposed | NO | NO for local proof; YES for ingress and slow-network media validation | Yes | Yes | `security(request): bound incomplete body receive waits` |
 | RATE-004C | HIGH | 3P | Asyncpg operation deadlines | Existing pool bounds | BLOCKED_EXTERNAL | Actual-driver stalled-loopback handshake and timeout forwarding, finite config and safe drill-target tests; focus195 passed/1 skip, compatibility92 passed, Node1298/1298. Real PostgreSQL command timeout/rollback/pool recovery still required; read-only drill wired into CI/local harness but not run here | NO | YES: disposable PostgreSQL for remaining proof | Yes | Yes | `security(database): bound asyncpg connection and command waits` (implementation, not final validation) |
 
-Phase3X security patch group (2026-09-17): package-lock changes are limited to Next/SWC, Sharp/libvips platform artifacts and browser-mapping data. No application workflow changed. Parent DEP-001 remains IN_PROGRESS until broad browser certification is green.
+Phase3X security patch group: package-lock changes are limited to Next/SWC, Sharp/libvips platform artifacts and browser-mapping data. No application workflow changed. Parent DEP-001 remains IN_PROGRESS until broad browser certification is green.
 
 | ID | Severity | Phase | Subsystem | Dependencies | Status | Tests required / result | Migration | Infra | Blocks beta | Blocks unrestricted | Resolving commit |
 |---|---|---|---|---|---|---|---|---|---|---|---|

@@ -9,7 +9,6 @@ existing data is converted or destroyed.
 
 Revision ID: 0026_separate_talent_recruiter_metadata
 Revises: 0025_hiring_profile_fields
-Create Date: 2026-06-25 00:00:00.000000
 """
 
 from __future__ import annotations

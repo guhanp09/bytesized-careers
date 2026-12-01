@@ -2,7 +2,6 @@
 
 Revision ID: 0022_first_message_requirements
 Revises: 0021_hiring_identity_verification_attempts
-Create Date: 2026-06-21 00:00:00.000000
 """
 
 from __future__ import annotations

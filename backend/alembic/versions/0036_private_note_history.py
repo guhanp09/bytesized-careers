@@ -2,7 +2,6 @@
 
 Revision ID: 0036_private_note_history
 Revises: 0035_message_idempotency
-Create Date: 2026-07-11 00:00:00.000000
 """
 
 from __future__ import annotations

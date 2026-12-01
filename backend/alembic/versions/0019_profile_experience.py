@@ -2,7 +2,6 @@
 
 Revision ID: 0019_profile_experience
 Revises: 0018_talent_interest_job_id
-Create Date: 2026-06-06 00:00:00.000000
 """
 
 from __future__ import annotations

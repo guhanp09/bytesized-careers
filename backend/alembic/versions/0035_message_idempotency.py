@@ -2,7 +2,6 @@
 
 Revision ID: 0035_message_idempotency
 Revises: 0034_engagement_reviews
-Create Date: 2026-07-11 00:00:00.000000
 """
 
 from __future__ import annotations

@@ -2,7 +2,6 @@
 
 Revision ID: 0010_user_account_type
 Revises: 0009_portfolio_proof_cards
-Create Date: 2026-05-15 00:00:00.000000
 """
 
 from collections.abc import Sequence

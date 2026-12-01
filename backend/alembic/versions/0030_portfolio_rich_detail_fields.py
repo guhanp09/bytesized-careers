@@ -2,7 +2,6 @@
 
 Revision ID: 0030_portfolio_rich_detail_fields
 Revises: 0029_messaging
-Create Date: 2026-06-29 00:00:00.000000
 """
 
 from __future__ import annotations

@@ -2,7 +2,6 @@
 
 Revision ID: 0021_hiring_identity_verification_attempts
 Revises: 0020_user_banner_url
-Create Date: 2026-06-13 00:00:00.000000
 """
 
 from __future__ import annotations

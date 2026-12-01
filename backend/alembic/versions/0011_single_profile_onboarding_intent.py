@@ -2,7 +2,6 @@
 
 Revision ID: 0011_single_profile_onboarding_intent
 Revises: 0010_user_account_type
-Create Date: 2026-05-15 00:00:00.000000
 """
 
 from __future__ import annotations

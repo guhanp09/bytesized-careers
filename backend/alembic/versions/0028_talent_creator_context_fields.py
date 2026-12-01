@@ -5,7 +5,6 @@ already exist on talent listings, so this revision adds niches and genres only.
 
 Revision ID: 0028_talent_creator_context_fields
 Revises: 0027_job_creator_context_fields
-Create Date: 2026-06-27 00:00:00.000000
 """
 
 from __future__ import annotations

@@ -1,6 +1,6 @@
 # CreatorJobs Post-Beta Roadmap
 
-> Historical proposal (2026-06-02), superseded for execution by
+> Historical proposal, superseded for execution by
 > [the approved production/feature roadmap](PRODUCTION_RELEASE_ROADMAP.md) and
 > [the execution ledger](PRODUCTION_READINESS_EXECUTION.md). Pipeline, private notes,
 > interviews/reviews, structured job niche/genre/format fields, deep search and parts of
@@ -8,8 +8,6 @@
 > Notification controls and release-critical moderation are readiness work, not optional
 > post-beta deferrals. Recruiter AND talent additions are the new F1–F7 tracks. Free beta
 > remains free; payments require a separate decision. Historical text below is retained.
-
-Date: 2026-06-02
 
 This roadmap is intentionally not implemented for beta. These items should wait until real beta usage confirms demand and workflow shape.
 
@@ -35,4 +33,4 @@ This roadmap is intentionally not implemented for beta. These items should wait 
 | Stronger marketplace ranking | High | Better quality surfacing as inventory grows. | High | Ranking bias and gaming. | Outcome data, moderation signals. | Requires real usage data. |
 | AI-assisted matching | Low | Can suggest relevant jobs/talent faster. | High | Trust, hallucination, fairness, data privacy. | Rich profiles, applications, ranking baseline. | Should wait until deterministic marketplace workflows are mature. |
 
-> Note (search follow-up, 2026-06-27): The robust search implementation added a structured `languages` field and an app-layer ranking layer (`lib/search/`) that reads all meaningful listing fields. It surfaced one data-model gap — **job listings have no structured niche/genre/format** (talent listings do), so jobs are matched via category + free text + tags. Adding those structured fields to jobs (and feeding them into `lib/search/searchVocabulary.ts` + ranking) is the highest-leverage way to deepen creator-economy relevance for the jobs side. Tracked as the "Structured job niche/genre/format fields" row above.
+> Note (search follow-up): The robust search implementation added a structured `languages` field and an app-layer ranking layer (`lib/search/`) that reads all meaningful listing fields. It surfaced one data-model gap — **job listings have no structured niche/genre/format** (talent listings do), so jobs are matched via category + free text + tags. Adding those structured fields to jobs (and feeding them into `lib/search/searchVocabulary.ts` + ranking) is the highest-leverage way to deepen creator-economy relevance for the jobs side. Tracked as the "Structured job niche/genre/format fields" row above.

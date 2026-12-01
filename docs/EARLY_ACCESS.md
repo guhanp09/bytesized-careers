@@ -56,7 +56,7 @@ Public reviewers can follow these source links without administrator credentials
 
 ## Inspection evidence and limitations
 
-On 2026-09-24, the local companion checkout was read-only inspected at
+The local companion checkout was read-only inspected at
 `0179605ceb2ce1465bd5edea39ec32586dece4a1`. A read-only public HTTPS request to
 `https://bytesizedcareers.com/early-access` returned **200** with the title
 “Join Early Access | ByteSized Careers”. This proves page reachability at that time,

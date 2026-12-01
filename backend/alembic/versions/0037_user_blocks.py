@@ -2,7 +2,6 @@
 
 Revision ID: 0037_user_blocks
 Revises: 0036_private_note_history
-Create Date: 2026-07-12 00:00:00.000000
 """
 
 from __future__ import annotations

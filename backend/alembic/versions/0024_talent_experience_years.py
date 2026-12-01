@@ -8,7 +8,6 @@ existing data is converted or destroyed by this migration.
 
 Revision ID: 0024_talent_experience_years
 Revises: 0023_job_hiring_external_url_snapshot
-Create Date: 2026-06-23 00:00:00.000000
 """
 
 from __future__ import annotations

@@ -12,7 +12,6 @@ columns that back suspension and activity visibility:
 
 Revision ID: 0032_admin_panel
 Revises: 0031_manager_notes
-Create Date: 2026-07-05 00:00:00.000000
 """
 
 from __future__ import annotations

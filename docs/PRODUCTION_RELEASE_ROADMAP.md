@@ -1,8 +1,8 @@
 # CreatorJobs — Production Completion and Product Expansion Roadmap
 
-Approved implementation program, 2026-09-23. Starting HEAD:
+Approved implementation program. Starting HEAD:
 `f6b54af159460ea12bb6c1273bfb878c64934401` on
-`integration/import-and-messaging-2026-07-30`. Release assessment: **NO-GO**.
+`integration checkpoint`. Release assessment: **NO-GO**.
 
 ## Authority and preservation
 

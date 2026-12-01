@@ -1,7 +1,7 @@
 # AI-assisted job creation UI audit
 
 Baseline: `99216fd7eb095d9feac5b4fb2e5f18f006946df7` on
-`integration/import-and-messaging-2026-07-30`.
+`integration checkpoint`.
 
 ## What already works
 

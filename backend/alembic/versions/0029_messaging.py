@@ -7,7 +7,6 @@ conversation lazily on first access (see app.services.messaging_service).
 
 Revision ID: 0029_messaging
 Revises: 0028_talent_creator_context_fields
-Create Date: 2026-06-27 00:00:00.000000
 """
 
 from __future__ import annotations

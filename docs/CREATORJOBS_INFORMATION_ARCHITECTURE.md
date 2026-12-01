@@ -1,7 +1,5 @@
 # CreatorJobs Website Information Architecture
 
-Generated: 2026-05-17
-
 Scope: static code inspection of the Next.js app router, frontend components, frontend API routes, `lib/backendClient.ts`, and FastAPI v1 routers. This document describes the information architecture currently represented in code, including reachable pages, visible controls, generated/repeated controls, empty/error states, API dependencies, placeholder actions, and dormant components/routes.
 
 Flowchart reference: use `docs/CREATORJOBS_FLOWCHART_REFERENCE.md` for a page-by-page control map showing which buttons, links, tabs, cards, and form actions lead to which routes, modals, API actions, or placeholder states.

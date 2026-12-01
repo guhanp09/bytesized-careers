@@ -2,7 +2,6 @@
 
 Revision ID: 0012_single_profile_hiring_info
 Revises: 0011_single_profile_onboarding_intent
-Create Date: 2026-05-16 00:00:00.000000
 """
 
 from __future__ import annotations

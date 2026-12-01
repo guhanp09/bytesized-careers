@@ -2,7 +2,6 @@
 
 Revision ID: 0003_profile_username
 Revises: 77462c28c80d
-Create Date: 2026-02-16 08:30:00.000000
 """
 
 from collections.abc import Sequence

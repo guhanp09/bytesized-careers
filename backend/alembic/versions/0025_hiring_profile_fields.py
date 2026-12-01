@@ -11,7 +11,6 @@ and `0024_talent_experience_years`) so the revision graph has a single head agai
 
 Revision ID: 0025_hiring_profile_fields
 Revises: 0022_first_message_requirements, 0024_talent_experience_years
-Create Date: 2026-06-25 00:00:00.000000
 """
 
 from __future__ import annotations

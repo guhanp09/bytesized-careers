@@ -2,7 +2,6 @@
 
 Revision ID: 0034_engagement_reviews
 Revises: 0033_job_budget_note
-Create Date: 2026-07-10 00:00:00.000000
 """
 
 from __future__ import annotations

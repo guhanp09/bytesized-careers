@@ -2,7 +2,6 @@
 
 Revision ID: 0008_jobs_budget_unit_and_range
 Revises: 0007_roles_popularity_score
-Create Date: 2026-05-06 00:00:00.000000
 """
 
 from collections.abc import Sequence

@@ -1,11 +1,11 @@
 # CreatorJobs Admin Panel — Product & Implementation Plan
 
-> **Status of this document:** planning reference, written 2026-07 from a full audit of the
+> **Status of this document:** planning reference, written from a full audit of the
 > codebase plus external trust-and-safety research. Nothing in this document is implemented
 > unless its status flag says so. It is written so a future agent or developer can build the
 > panel **without re-auditing the platform**.
 >
-> **Implementation addendum (2026-07-05):** Phases 1 and 2 — plus the self-contained Phase-3
+> **Implementation addendum:** Phases 1 and 2 — plus the self-contained Phase-3
 > items — are now BUILT: the `/admin` shell (session-gated, 404 for non-admins) with Overview,
 > Reports v2 (enum actions, hydration, pagination, triage ladder incl. warn/suspend/reopen),
 > Verification queue (approve/reject/revoke with job-badge re-derivation), Users directory

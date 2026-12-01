@@ -1,7 +1,5 @@
 # CreatorJobs Autopilot Implementation Summary
 
-Date: 2026-05-30
-
 ## Summary
 
 CreatorJobs has been extended from a profile/jobs/portfolio foundation into a persisted two-sided marketplace core. The new work keeps the existing dark, minimal, premium design language and avoids reintroducing removed profile fields such as bio and availability note.

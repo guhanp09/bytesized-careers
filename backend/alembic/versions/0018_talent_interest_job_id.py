@@ -2,7 +2,6 @@
 
 Revision ID: 0018_talent_interest_job_id
 Revises: 0017_password_reset_tokens
-Create Date: 2026-06-01 00:00:00.000000
 """
 
 from __future__ import annotations

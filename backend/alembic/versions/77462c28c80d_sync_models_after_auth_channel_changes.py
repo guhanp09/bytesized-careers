@@ -2,7 +2,6 @@
 
 Revision ID: 77462c28c80d
 Revises: 0002_auth_channel_verification
-Create Date: 2026-02-16 06:34:19.623305
 
 """
 from collections.abc import Sequence

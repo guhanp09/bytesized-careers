@@ -2,7 +2,6 @@
 
 Revision ID: 0009_portfolio_proof_cards
 Revises: 0008_jobs_budget_unit_and_range
-Create Date: 2026-05-11 00:00:00.000000
 """
 
 from collections.abc import Sequence

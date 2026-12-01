@@ -7,7 +7,6 @@ non-destructive: existing rows default to an empty list.
 
 Revision ID: 0025_listing_languages
 Revises: 0024_talent_experience_years
-Create Date: 2026-06-26 00:00:00.000000
 """
 
 from __future__ import annotations

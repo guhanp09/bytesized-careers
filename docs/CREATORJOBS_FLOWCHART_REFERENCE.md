@@ -1,7 +1,5 @@
 # CreatorJobs Flowchart Reference
 
-Generated: 2026-05-17
-
 Purpose: page-by-page control map for creating flowchart diagrams. This focuses on which visible buttons, links, tabs, cards, and repeated controls lead where or what state/action they trigger.
 
 Legend:

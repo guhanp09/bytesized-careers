@@ -6,7 +6,6 @@ guessing only from free text. Existing rows default to empty lists.
 
 Revision ID: 0027_job_creator_context_fields
 Revises: 0025_listing_languages, 0026_separate_talent_recruiter_metadata
-Create Date: 2026-06-27 00:00:00.000000
 """
 
 from __future__ import annotations

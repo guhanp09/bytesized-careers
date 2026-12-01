@@ -4,8 +4,6 @@
 > `PRODUCTION_READINESS_HANDOFF.md` and `PRODUCTION_RELEASE_ROADMAP.md`. This document
 > does not certify current release readiness or supersede newly recorded blockers.
 
-Date: 2026-06-02
-
 ## Beta Data And Staging Readiness
 
 - Staging/demo may use realistic creator-economy seed data for jobs, talent listings, public profiles, and work samples.

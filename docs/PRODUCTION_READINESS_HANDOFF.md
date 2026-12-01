@@ -1,6 +1,6 @@
 # CreatorJobs Production Readiness Handoff
 
-## Cross-repository portfolio checkpoint (2026-09-24; latest task)
+## Cross-repository portfolio checkpoint (latest task)
 
 User authorized publication of the separate waitlist repository, reviewer-oriented
 documentation in both repositories, and its normal automatic docs-push redeployment.
@@ -38,7 +38,7 @@ and engineering limitations remain accurate.
 - Production roadmap unchanged: NO-GO; last slice R1B.1; next EMAIL-006B, VIS-001B, ROAD-002.
   Previous sections are dated evidence, including references to earlier private-source status.
 
-## AI and early-access documentation checkpoint (2026-09-24; previous task)
+## AI and early-access documentation checkpoint (previous task)
 
 User requested separate documentation of implemented/planned AI and the early-access
 page found on this Mac. This is documentation only, not another implementation phase.
@@ -77,7 +77,7 @@ page found on this Mac. This is documentation only, not another implementation p
   work remains EMAIL-006B, VIS-001B and ROAD-002. Read the ledger and approved roadmap
   before resuming; documentation does not resolve the earlier hosted dependency findings.
 
-## Portfolio publication checkpoint (2026-09-24; previous task)
+## Portfolio publication checkpoint (previous task)
 
 **Published and verified:** https://github.com/guhanp09/bytesized-careers — PUBLIC,
 default branch main. Initial complete upload1616c9f39528764859abd5b3bada4bcfdeef1245;
@@ -129,7 +129,7 @@ the current local branch to that new remote. It does NOT authorize changes to ex
   Publication is NOT release readiness; product remains NO-GO. Last production slice remains
   R1B.1; next production work is EMAIL-006B, VIS-001B, ROAD-002 and the ledger.
 
-## Current completion-program checkpoint (2026-09-24)
+## Current completion-program checkpoint
 
 ```text
 LAST COMPLETED ATOMIC SLICE: R1B.1 / EMAIL-006A — production pause/no-mock guard;
@@ -279,7 +279,7 @@ Important commands: affected command above; inspect email runner/provider/worker
 Nothing pushed/deployed; Neon/Vercel/Render untouched; all five frozen refs unchanged.
 ```
 
-### R0A evidence (2026-09-23)
+### R0A evidence
 
 ```text
 Phase: R0A / ROAD-001
@@ -312,9 +312,9 @@ Frozen references (read-only baseline, unchanged):
 ```text
 wip/messaging-paused fdabfd4b3feb2ea75fda3ac0a889f7e02dac5158
 recovery/pre-messaging-merge 858934259fe8ea7b7de69ac2326d4c099375a80c
-backup/integrated-import-messaging-2026-07-30 de7a0583e4c003073fc0cd67b4fdc43859cf0eed
-wip/job-import-readiness-paused-2026-07-25 93c31b2ae69512a7b0f38d5098e65f861e0028b5
-integrated-import-messaging-2026-07-30 (tag) 5e06112afbf9cf36a2957491c26e6626f4fe5523
+backup integration checkpoint de7a0583e4c003073fc0cd67b4fdc43859cf0eed
+paused job-import snapshot 93c31b2ae69512a7b0f38d5098e65f861e0028b5
+integration snapshot (tag) 5e06112afbf9cf36a2957491c26e6626f4fe5523
 ```
 
 ## Previous resume summary (historical; current checkpoint above takes precedence)
@@ -328,7 +328,7 @@ PHASE 11 STATUS: SEO-001/002/003/004, PERF-001, PERF-002, CORRECT-007 and A11Y-0
 IMPORTANT NEW ARCHITECTURE (13L): job cards distinguish a direct recruiter's internal channel/profile link from an agency's external represented-channel link and internal `Managed by` agency profile link. Application snapshots carry the agency slug, and sent Inbox/Pipeline labels identify the agency as counterparty rather than the represented channel or job title. Deterministic persona identities now use the live schema enums; repeat seeding repairs only known legacy enum spellings on stable persona-owned IDs, preserving verification state and independently edited fields. No migration, provider, environment variable, service, dependency or AI contract changed.
 IMPORTANT NEW ARCHITECTURE (13K): `lib/runtimeEnvironment.ts` is the single frontend/server production-signal and truthy-flag contract: any APP_ENV, NEXT_PUBLIC_APP_ENV or VERCEL production marker wins, while local `next start` remains possible only because NODE_ENV alone is not treated as deployment authority. Production always resolves the marketplace to Backend and `next.config.ts` refuses local mocks, the dev data switch and QA personas under every accepted truthy spelling. Public profiles receive the resolved data-source capability explicitly; backend absence returns not-found instead of canonical/mock/listing-derived people. Public job cards enrich from demo data only when the server explicitly supplies a fixture map, so a colliding customer ID is inert. Private draft fixtures moved to a server-loaded module and require both a non-production capability and explicit/local Mock selection; missing backend authority is an authentication error. Production Applications ignores `seed`, including unknown-scenario error copy. Client browse controls live in a fixture-free vocabulary module, and built client chunks are checked for job, draft and scenario sentinels. Server-side demo pages, the local Prisma mock route and backend seed/persona routers remain usable only through the same environment gates; roles seed JSON is static product taxonomy, not customer content. Production deployment must explicitly set APP_ENV/NEXT_PUBLIC_APP_ENV or provide VERCEL_ENV; that live configuration check remains CERT-002.
 CURRENT ALEMBIC HEAD: 0070_activity_page_indexes (single head; parent 0069_support_tickets)
-CURRENT ALEMBIC CURRENT: disposable SQLite `.local-data/readiness-3o-backend.db` unstamped on 2026-09-23; one head 0070_activity_page_indexes; no migration in 13L. Historical PostgreSQL migration proof was not rerun.
+CURRENT ALEMBIC CURRENT: disposable SQLite `.local-data/readiness-3o-backend.db` unstamped; one head 0070_activity_page_indexes; no migration in 13L. Historical PostgreSQL migration proof was not rerun.
 IMPORTANT NEW ARCHITECTURE (RATE-003B / OF-105): `app.services.google_places_service.GooglePlacesService` is a fixed-destination provider adapter, not an arbitrary-URL fetcher. It owns the backend-only Places key, disables redirects/environment proxies/cookies, streams decoded JSON under 128 KiB, applies four-second operation and six-second whole-attempt deadlines, and returns only bounded normalized dataclasses. `GET /me/location/autocomplete` and `/details` are authenticated and share `LOCATION_LOOKUP_LIMIT` (120/minute/user) through the existing Redis fail-closed boundary. The Next routes perform same-origin/session enforcement, own no provider key or network client, preserve local-catalogue fallback only for an explicit missing-provider code, and proxy bounded numeric retry guidance. `LocationAutocompleteField` attributes only provider-backed results with exact non-translated `Google Maps` text in the same visual container but outside the ARIA listbox. IMPORTANT NEW ARCHITECTURE (RATE-003A): `app.core.rate_limit.enforce_rate_limit` is the only HTTP allow/reject/fail-closed path. `rate_limit` supplies a trusted `ip:<address>` key before authentication; `authenticated_rate_limit` supplies `user:<verified UUID>` after the normal durable-session/strong-auth dependency. The namespace prevents a textual IP/user collision and user buckets follow the account across devices and NAT changes. Each dependency carries a `RateLimitPolicy`, so structural tests inventory the actual FastAPI graph rather than grepping source. One shared outbound category (30/10m/user) prevents endpoint-switch evasion; media is 20/hour/user, public deep search 120/min/IP, marketplace/messaging actions 120/5m/user, admin/support 300/5m/user, refresh 120/5m/IP and verification 60/10m/IP. Admin allowance is consumed only after permission succeeds. Anonymous reports remain IP-scoped. Logout/logout-all are explicit recovery exemptions.
 IMPORTANT NEW ARCHITECTURE (RATE-001): `RedisRateLimitBackend.hit` is exactly one Lua `EVAL` over one sorted-set key. Redis `TIME` defines the window, a UUID defines each admission, and removal/count/admit/expiry or retry computation execute at one linearization point. The redis-py 8.1.0 client has one-second connect/command bounds, retry-on-timeout disabled and explicit RESP2 for supported Redis 7.2/7.4. Configured Redis is a mandatory production security dependency: startup pings it, runtime failure returns a generic 503, and neither path falls back to process-local counters. `backend/scripts/exercise_redis_rate_limit.py` accepts only an explicit loopback Redis URL and is shared by local proof and the exact Redis 7.4.11 CI service.
 IMPORTANT NEW ARCHITECTURE (13B): `backend/scripts/audit_production_dependencies.py` exports the committed `--no-dev` lock rather than auditing the active developer environment, invokes pinned pip-audit 2.10.1 over fully hashed requirements, and compares every finding to `backend/security/pip-audit-allowlist.json`. The one existing ecdsa Minerva finding is exact by package/version/PYSEC/CVE/GHSA and points to executable HMAC-only evidence; any new/changed finding, version drift, missing evidence, malformed report, audit failure, or stale exception fails the gate. There is no `--ignore-vuln` or severity threshold. Realtime consumers now receive one canonical server handshake and use a ref for adaptive poll cadence, so connection-state paint no longer restarts polling effects. Live Star writes resolve the participant-authorised conversation before optimistic state and await a real PUT. Missing demo identity media remains missing and renders the initials fallback rather than fetching random public images. IMPORTANT NEW ARCHITECTURE (13A): none. This slice removes a certification gate through behavior-preserving import/typing/lint cleanup and current-date-safe test data; it adds no runtime service, dependency, migration or product contract. IMPORTANT NEW ARCHITECTURE (12E): `docs/CREDENTIAL_ROTATION.md` is the complete 18-family application credential registry and exact planned/emergency procedure. `scripts.rotate_strong_auth_secrets` gives the TOTP AES-GCM keyring the same dry-run-first, bounded, resumable rewrap boundary stored OAuth grants already had; both refuse a missing old key and never emit plaintext. Google credential-authority and email-webhook verification now accept one backend-only previous secret during planned producer cutover, while current stays mandatory and retirement is behaviorally proven. Compromise rotation deliberately omits previous. Production frontend boot now requires at least 32-character `NEXTAUTH_SECRET` and `GOOGLE_OAUTH_EXCHANGE_SECRET`; backend production validation rejects short JWT/webhook/unsubscribe values, previous-without-current, and same-value overlap. Rewrap is explicitly not revocation: exposed TOTP seeds must be re-enrolled and exposed Google grants revoked/reconnected. IMPORTANT NEW ARCHITECTURE (12D): `docs/INCIDENT_RESPONSE.md` is the application-specific response contract and `docs/INCIDENT_TABLETOP.md` records the no-provider decision-path review without promoting it to a live drill. Each incident path identifies detection, smallest reversible containment, privacy-safe evidence, recovery, verification and the precise external stop. `tests/incidentRunbooks.test.mjs` requires every named application control to have executable declaration, enforcement and an operator consumer, and forbids destructive/credential-bearing command blocks. Emergency `scripts.grant_admin --revoke` now takes the same user-first lock order as auth security events, demotes the account, revokes every durable session/refresh credential and appends a bounded actor-less audit event in one transaction. Demotion removes privilege immediately; temporary claimless migration access cannot be selectively revoked and therefore requires the documented suspension or coordinated global-secret containment step for ordinary access before its production-capped expiry. The email incident path also resolved a misleading operator contract: authentication and notification mail share one outbox/provider, so `EMAIL_DELIVERY_ENABLED=false` gates every real send after worker restart while durable intents continue queueing.
@@ -348,7 +348,7 @@ IMPORTANT NEW ARCHITECTURE (Phase 3O): REQUEST_BODY_IDLE_TIMEOUT_SECONDS=10 and 
 
 The machine-readable work status is in `docs/PRODUCTION_READINESS_EXECUTION.md`. The older `docs/PRODUCTION_READINESS.md` predates the current product and audit; treat it as historical context, not the active source of truth.
 
-## Phase13L checkpoint — certify recruiter and agency public-profile paths (2026-09-23)
+## Phase13L checkpoint — certify recruiter and agency public-profile paths
 
 ```text
 Phase:13L / CORRECT-001
@@ -406,7 +406,7 @@ Important commands:`git status --short`; `git branch --show-current`; `git rev-p
  deployment or hosted Neon/Vercel/Render modification occurred in this slice.
 ```
 
-## Phase13K checkpoint — isolate production from demo and seed data (2026-09-22)
+## Phase13K checkpoint — isolate production from demo and seed data
 
 ```text
 Phase:13K / PRODUCT-004 (PRODUCT-004A remains the already validated talent-portfolio subpart)
@@ -485,7 +485,7 @@ Frozen refs:verify all five exact Phase0 objects after commit. Nothing pushed/de
  Neon/Vercel/Render untouched.
 ```
 
-## Phase13J checkpoint — remove unsupported integration controls (2026-09-22)
+## Phase13J checkpoint — remove unsupported integration controls
 
 ```text
 Phase:13J / PRODUCT-003
@@ -537,7 +537,7 @@ Frozen refs:verify all five exact baseline hashes after commit. No push/deployme
  Neon/Vercel/Render untouched.
 ```
 
-## Phase13I checkpoint — enforce honest free-beta access (2026-09-22)
+## Phase13I checkpoint — enforce honest free-beta access
 
 ```text
 Phase:13I / PRODUCT-002
@@ -595,7 +595,7 @@ Frozen refs:verify all five exact baseline hashes after commit. No push/deployme
  Neon/Vercel/Render untouched.
 ```
 
-## Phase13H checkpoint — remove unsupported launch claims (2026-09-22)
+## Phase13H checkpoint — remove unsupported launch claims
 
 ```text
 Phase:13H / TRUST-002 + PRODUCT-001; PRODUCT-002 truthful-copy subpart
@@ -669,7 +669,7 @@ Frozen refs:verify all five exact baseline hashes after commit. No push/deployme
  Neon/Vercel/Render untouched.
 ```
 
-## Phase13G checkpoint — preserve source compensation (2026-09-22)
+## Phase13G checkpoint — preserve source compensation
 
 ```text
 Phase:13G / TRUST-001
@@ -731,7 +731,7 @@ Frozen refs:verify all five exact baseline hashes after commit. No push/deployme
  Neon/Vercel/Render untouched.
 ```
 
-## Phase13F checkpoint — backend portfolios stay real (2026-09-22)
+## Phase13F checkpoint — backend portfolios stay real
 
 ```text
 Phase:13F / PRODUCT-004A (plus notification deep-link defect found by validation)
@@ -791,7 +791,7 @@ Frozen refs:all five exact hashes unchanged at pre-commit verification; verify a
 No push/deployment; hosted Neon/Vercel/Render untouched.
 ```
 
-## Phase13E checkpoint — hide unverified marketplace activity claims (2026-09-22)
+## Phase13E checkpoint — hide unverified marketplace activity claims
 
 ```text
 Phase:13E / TRUST-003A
@@ -851,7 +851,7 @@ Frozen refs:all five exact baseline hashes unchanged. Explicit-path commit; veri
 No push/deployment; hosted Neon/Vercel/Render untouched. Release assessment:NO-GO.
 ```
 
-## Phase13D checkpoint — real-backend sitemap behavior (2026-09-20)
+## Phase13D checkpoint — real-backend sitemap behavior
 
 ```text
 Phase:13D / SEO-002
@@ -908,7 +908,7 @@ Working tree:explicit four-file commit; verify clean after commit. No push/deplo
  Neon/Vercel/Render access. AI retained and unchanged. Release assessment:NO-GO.
 ```
 
-## Phase13C checkpoint — real-backend/cross-engine evidence and live-test opt-in (2026-09-20)
+## Phase13C checkpoint — real-backend/cross-engine evidence and live-test opt-in
 
 ```text
 Phase:13C / CERT-001A
@@ -954,7 +954,7 @@ Safety:clean explicit-path local commit; frozen refs unchanged; no push/deploy o
  Neon/Vercel/Render/production-credential changes. Release:NO-GO, not release certification.
 ```
 
-## Phase3Z checkpoint — compatible developer-tooling security updates (2026-09-19)
+## Phase3Z checkpoint — compatible developer-tooling security updates
 
 ```text
 Phase:3Z / DEP-004
@@ -1001,7 +1001,7 @@ Safety:explicit-path local commit, clean boundary; frozen references unchanged; 
 
 Maintainer references reviewed before updating: [Babel advisory](https://github.com/babel/babel/security/advisories/GHSA-4x5r-pxfx-6jf8), [Babel provenance patch](https://github.com/babel/babel/releases/tag/v7.29.7), [humanfs changelog](https://raw.githubusercontent.com/humanwhocodes/humanfs/main/packages/node/CHANGELOG.md), [brace-expansion advisory](https://github.com/juliangruber/brace-expansion/security/advisories/GHSA-rgw5-rvv9-x895), [Browserslist security patch](https://github.com/browserslist/browserslist/releases/tag/4.28.7), [Browserslist4.29](https://github.com/browserslist/browserslist/releases/tag/4.29.0), [YAML4 changelog](https://raw.githubusercontent.com/nodeca/js-yaml/v4/CHANGELOG.md).
 
-## Phase3Y checkpoint — authenticated demo Star boundary (2026-09-17)
+## Phase3Y checkpoint — authenticated demo Star boundary
 
 ```text
 Phase:3Y / CORRECT-002A
@@ -1042,7 +1042,7 @@ Safety:no push, deployment, hosted Neon/Vercel/Render, production credentials or
  Frozen refs unchanged; explicit-path local commit; release NO-GO.
 ```
 
-## Phase3X checkpoint — framework and native-image security patches (2026-09-17)
+## Phase3X checkpoint — framework and native-image security patches
 
 ```text
 SLICE / STATUS:3X production patch group COMPLETE; DEP-001A VALIDATED; parent aggregate still open.
@@ -1083,7 +1083,7 @@ SAFETY:explicit-path local commit; no push/deploy/hosted Neon/Vercel/Render/paid
 
 Reviewed maintainer notes: [Next 16.3.4](https://github.com/vercel/next.js/releases/tag/v16.3.4), [Next 16.3.5](https://github.com/vercel/next.js/releases/tag/v16.3.5), [Sharp 0.35.4](https://sharp.pixelplumbing.com/changelog/v0.35.4/), [browser mapping 2.11.0](https://github.com/web-platform-dx/baseline-browser-mapping/releases/tag/v2.11.0). Advisory links are in the 3W checkpoint.
 
-## Phase3W checkpoint — shared AI attempt allowance (2026-09-17)
+## Phase3W checkpoint — shared AI attempt allowance
 
 ```text
 SLICE / STATUS:3W AI-004A COMPLETE/VALIDATED (local application contract; not production billing).
@@ -1133,7 +1133,7 @@ SAFETY:explicit-path local checkpoint; frozen recovery refs unchanged; no push/d
 
 Sources for the next patch group: [Next Windows advisory](https://github.com/vercel/next.js/security/advisories/GHSA-p293-qw3h-jr36), [Next AVIF advisory](https://github.com/vercel/next.js/security/advisories/GHSA-2xp9-vwfh-vxw4), [Sharp advisory](https://github.com/lovell/sharp/security/advisories/GHSA-rgj7-g3m4-5g8c), [Next 16.3.3 release](https://github.com/vercel/next.js/releases/tag/v16.3.3), [Sharp changelog](https://sharp.pixelplumbing.com/changelog/v0.35.4/).
 
-## Phase3V checkpoint — recovery is not new provider work (2026-09-16)
+## Phase3V checkpoint — recovery is not new provider work
 
 ```text
 SLICE / STATUS:3V AI-001B COMPLETE/VALIDATED. Durable execution still IN_PROGRESS.
@@ -1167,7 +1167,7 @@ SAFETY:explicit-path local commit; clean tree/frozen refs unchanged; no push/dep
   Neon/Vercel/Render or production credentials. AI retained, draft-only. Release:NO-GO.
 ```
 
-## Phase3U checkpoint — owned PostgreSQL admission exercise (2026-09-16)
+## Phase3U checkpoint — owned PostgreSQL admission exercise
 
 ```text
 SLICE / STATUS:3U local harness COMPLETE; AI-003B IMPLEMENTED, AI-003A still BLOCKED_EXTERNAL.
@@ -1198,7 +1198,7 @@ SAFETY:explicit-path local commit; clean tree/frozen refs unchanged; no push/dep
   Neon/Vercel/Render or production credentials. AI retained; release:NO-GO.
 ```
 
-## Phase3T checkpoint — fresh contested-claim state (2026-09-16)
+## Phase3T checkpoint — fresh contested-claim state
 
 ```text
 SLICE / STATUS:3T AI-002A COMPLETE/VALIDATED; PostgreSQL contention exercise moved to separate3U.
@@ -1229,7 +1229,7 @@ SAFETY:explicit-path local commit; clean tree; frozen refs unchanged; no push/de
   Neon/Vercel/Render or production credentials. AI retained, draft-only. Release:NO-GO.
 ```
 
-## Phase3S checkpoint — cross-draft user concurrency (2026-09-16)
+## Phase3S checkpoint — cross-draft user concurrency
 
 ```text
 SLICE / STATUS:3S local implementation COMPLETE; AI-003A BLOCKED_EXTERNAL for PostgreSQL contention.
@@ -1265,7 +1265,7 @@ SAFETY:explicit-path local commit, frozen refs unchanged; no push/deploy/hosted 
   or production credentials. AI retained, draft-only. Release:NO-GO.
 ```
 
-## Phase3R checkpoint — provider deadline and lease coherence (2026-09-15)
+## Phase3R checkpoint — provider deadline and lease coherence
 
 ```text
 SLICE / STATUS:3R AI-005A COMPLETE/VALIDATED; RATE-005 and durable queue remain IN_PROGRESS.
@@ -1303,7 +1303,7 @@ SAFETY:local explicit-path commit; frozen refs unchanged; no push/deploy/hosted 
   or production credentials. Release:NO-GO.
 ```
 
-## Phase 3Q checkpoint — attempt-owned AI lease cleanup (2026-09-15)
+## Phase 3Q checkpoint — attempt-owned AI lease cleanup
 
 ```text
 SLICE / STATUS: 3Q AI-001A COMPLETE/VALIDATED; RATE-005 and AI-001 remain IN_PROGRESS.
@@ -1341,7 +1341,7 @@ SAFETY: clean explicit-path local commit; frozen refs unchanged; no push/deploy/
   Neon/Vercel/Render or production credentials. External gates unchanged; release NO-GO.
 ```
 
-## Phase 3P checkpoint — asyncpg operation deadlines (2026-09-15)
+## Phase 3P checkpoint — asyncpg operation deadlines
 
 ```text
 SLICE / STATUS: 3P local implementation COMPLETE; RATE-004C BLOCKED_EXTERNAL for real PostgreSQL proof.
@@ -1379,7 +1379,7 @@ SAFETY: explicit-path local commit only; frozen refs unchanged; no push/deploy o
   Neon/Vercel/Render/production credentials used. Release assessment NO-GO.
 ```
 
-## Phase 3O checkpoint — incomplete-body receive deadlines (2026-09-15)
+## Phase 3O checkpoint — incomplete-body receive deadlines
 
 ```text
 SLICE / STATUS: 3O / RATE-004B COMPLETE; parent RATE-004 stays IN_PROGRESS.
@@ -1423,7 +1423,7 @@ RESUME COMMAND / FILES: top summary. git diff --check passed; frozen refs unchan
   only, no push/deploy/hosted Neon/Vercel/Render modification. Release assessment: NO-GO.
 ```
 
-## Resumed Phase 3N checkpoint (2026-09-15 — non-queuing HTTP admission)
+## Resumed Phase 3N checkpoint (non-queuing HTTP admission)
 
 ```text
 Phase: 3N / RATE-004A, a bounded subitem of RATE-004
@@ -1497,7 +1497,7 @@ Important commands/files: top resume summary; no overlapping pytest or build/bro
 Safety: no push/deploy/hosted Neon/Vercel/Render writes; all frozen refs unchanged. NO-GO.
 ```
 
-## Resumed Phase 3M checkpoint (2026-09-15 — bounded YouTube provider)
+## Resumed Phase 3M checkpoint (bounded YouTube provider)
 
 ```text
 Phase: 3M / RATE-004 subitems OF-103 and OF-104
@@ -3388,7 +3388,7 @@ Important commands:
 ```
 
 RERUN TRUTH: the first full backend failure was not hidden. Both failing tests used
-2026-08-31T00:00:00Z as a future deadline; on 2026-08-31 that exact instant had elapsed. The
+2026-08-31T00:00:00Z as a future deadline, but that deadline had passed. The
 application correctly discarded it. Only the future fixture instant moved to 2099, the original
 assertions stayed, both complete files passed, and a second full aggregate proved 7,476/7,476
 non-skipped tests green.
@@ -6303,7 +6303,7 @@ Important commands: See final section
 
 ## Repository and preservation baseline
 
-- Active branch: `integration/import-and-messaging-2026-07-30`
+- Active branch: `integration checkpoint`
 - Initial HEAD: `2b616e1f239ffa5c0129be1da1b1324197d68650`
 - Primary worktree was clean before Phase 0.
 - Secondary worktree `/Users/guhanpurushothaman/creator-jobs-messaging-paused` is on `wip/messaging-paused` and was clean.
@@ -6318,9 +6318,9 @@ Frozen recovery references recorded at Phase 0:
 |---|---|---|
 | `wip/messaging-paused` | branch | `fdabfd4b3feb2ea75fda3ac0a889f7e02dac5158` |
 | `recovery/pre-messaging-merge` | branch | `858934259fe8ea7b7de69ac2326d4c099375a80c` |
-| `backup/integrated-import-messaging-2026-07-30` | branch | `de7a0583e4c003073fc0cd67b4fdc43859cf0eed` |
-| `wip/job-import-readiness-paused-2026-07-25` | branch | `93c31b2ae69512a7b0f38d5098e65f861e0028b5` |
-| `integrated-import-messaging-2026-07-30` | annotated/lightweight tag | `5e06112afbf9cf36a2957491c26e6626f4fe5523` |
+| `backup integration checkpoint` | branch | `de7a0583e4c003073fc0cd67b4fdc43859cf0eed` |
+| `paused job-import snapshot` | branch | `93c31b2ae69512a7b0f38d5098e65f861e0028b5` |
+| `integration tag` | annotated/lightweight tag | `5e06112afbf9cf36a2957491c26e6626f4fe5523` |
 
 Never delete, move, reset, rebase, amend, or repoint these references.
 

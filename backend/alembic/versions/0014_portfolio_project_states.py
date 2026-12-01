@@ -2,7 +2,6 @@
 
 Revision ID: 0014_portfolio_project_states
 Revises: 0013_hiring_identities_and_job_snapshots
-Create Date: 2026-05-18 00:00:00.000000
 """
 
 from __future__ import annotations

@@ -2,7 +2,6 @@
 
 Revision ID: 0017_password_reset_tokens
 Revises: 0016_marketplace_v1_beta_fields
-Create Date: 2026-05-31 00:00:00.000000
 """
 
 from __future__ import annotations

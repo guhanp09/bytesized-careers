@@ -7,7 +7,6 @@ exposed to the sender; sender-facing endpoints blank it before returning.
 
 Revision ID: 0031_manager_notes
 Revises: 0030_portfolio_rich_detail_fields
-Create Date: 2026-07-01 00:00:00.000000
 """
 
 from __future__ import annotations

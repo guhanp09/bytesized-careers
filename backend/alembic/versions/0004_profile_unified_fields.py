@@ -2,7 +2,6 @@
 
 Revision ID: 0004_profile_unified_fields
 Revises: 0003_profile_username
-Create Date: 2026-02-17 00:30:00.000000
 """
 
 from collections.abc import Sequence

@@ -2,7 +2,6 @@
 
 Revision ID: 0032_talent_first_message_custom_instruction
 Revises: 0031_manager_notes
-Create Date: 2026-07-05 00:00:00.000000
 """
 
 from __future__ import annotations

@@ -1,6 +1,6 @@
 # Public repository publication checkpoint
 
-Prepared 2026-09-24. Requested destination: a **new public repository named
+Requested destination: a **new public repository named
 `bytesized-careers`**. The application keeps its existing CreatorJobs name; this
 task does not authorize a product rebrand or deployment.
 
@@ -45,7 +45,7 @@ instead of asserting that hosted CI has never run.
 
 ### Local connection
 
-The local branch remains `integration/import-and-messaging-2026-07-30` and tracks
+The local branch remains `integration checkpoint` and tracks
 `portfolio/main`. `origin` still points to the unchanged `guhanp09/skizh` repository.
 Branch-specific `pushRemote=portfolio` and an explicit `remote.portfolio.push`
 mapping send this integration branch to the new repository's `main`; a plain

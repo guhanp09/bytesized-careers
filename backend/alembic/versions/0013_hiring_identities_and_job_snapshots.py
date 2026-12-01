@@ -2,7 +2,6 @@
 
 Revision ID: 0013_hiring_identities_and_job_snapshots
 Revises: 0012_single_profile_hiring_info
-Create Date: 2026-05-16 00:00:00.000000
 """
 
 from __future__ import annotations

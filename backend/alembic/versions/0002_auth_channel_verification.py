@@ -2,7 +2,6 @@
 
 Revision ID: 0002_auth_channel_verification
 Revises: 0001_initial_jobs
-Create Date: 2026-02-16 00:00:00.000000
 """
 
 from collections.abc import Sequence

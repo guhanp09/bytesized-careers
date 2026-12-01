@@ -2,7 +2,6 @@
 
 Revision ID: 0023_job_hiring_external_url_snapshot
 Revises: 0022_notifications_and_email_outbox
-Create Date: 2026-06-17 00:00:00.000000
 """
 
 from __future__ import annotations

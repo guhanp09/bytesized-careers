@@ -2,7 +2,6 @@
 
 Revision ID: 0006_roles_registry_fields
 Revises: 0005_creator_profile_phase1
-Create Date: 2026-02-21 00:00:00.000000
 """
 
 from __future__ import annotations

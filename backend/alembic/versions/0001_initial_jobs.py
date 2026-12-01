@@ -2,7 +2,6 @@
 
 Revision ID: 0001_initial_jobs
 Revises:
-Create Date: 2026-02-15 00:00:00.000000
 """
 
 from collections.abc import Sequence

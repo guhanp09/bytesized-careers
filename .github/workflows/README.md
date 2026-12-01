@@ -11,7 +11,7 @@ referenced script exists in `package.json` or `backend/scripts/`, and each gate
 has been run locally on this machine where the local environment supports it.
 
 **NO VERIFIED HOSTED PASS for the complete release matrix.** The first public push
-on 2026-09-24 started real GitHub Actions runs. The initial
+started real GitHub Actions runs. The initial
 [Security run](https://github.com/guhanp09/bytesized-careers/actions/runs/36002233432)
 passed secret scanning, SBOM generation, and container source checks, but failed
 the backend production dependency audit on two newly reported AnyIO findings.

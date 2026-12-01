@@ -2,7 +2,6 @@
 
 Revision ID: 0007_roles_popularity_score
 Revises: 0006_roles_registry_fields
-Create Date: 2026-02-21 00:00:00.000000
 """
 
 from __future__ import annotations

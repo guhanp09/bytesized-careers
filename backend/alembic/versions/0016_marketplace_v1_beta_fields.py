@@ -2,7 +2,6 @@
 
 Revision ID: 0016_marketplace_v1_beta_fields
 Revises: 0015_marketplace_core
-Create Date: 2026-05-30 00:00:00.000000
 """
 
 from __future__ import annotations

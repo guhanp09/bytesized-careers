@@ -2,7 +2,6 @@
 
 Revision ID: 0033_job_budget_note
 Revises: 0032_admin_panel, 0032_talent_first_message_custom_instruction
-Create Date: 2026-07-06 00:00:00.000000
 """
 
 from __future__ import annotations

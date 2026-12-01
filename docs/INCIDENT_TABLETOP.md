@@ -1,4 +1,4 @@
-# CreatorJobs repository tabletop — 2026-08-31
+# CreatorJobs repository tabletop
 
 This is a local, no-provider walkthrough of the incident decision paths. It was
 performed against repository code and tests; no customer data, hosted service,

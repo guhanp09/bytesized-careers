@@ -2,7 +2,6 @@
 
 Revision ID: 0015_marketplace_core
 Revises: 0014_portfolio_project_states
-Create Date: 2026-05-30 00:00:00.000000
 """
 
 from __future__ import annotations
