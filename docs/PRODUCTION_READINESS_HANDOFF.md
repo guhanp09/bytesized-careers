@@ -751,9 +751,9 @@ A defect found during real QA is fixed in the same listing transaction: create_t
  the assigned UUID instead of the persisted strings None and /talent/None.
 Baseline / non-vacuity:read-only execution of the actual loader on796b2de with production
  source=backend,overrideSource=null returned [{id:synthetic}] and made zero backend reads
- (/tmp/creatorjobs-13f-portfolio-baseline-20260922.log). Added unit set initially9pass/4fail.
+ (portfolio baseline log). Added unit set initially9pass/4fail.
  The extended existing backend test initially fails resource_id 'None' != listing UUID
- (/tmp/creatorjobs-13f-notification-baseline-20260922.log).
+ (notification baseline log).
 Test harness:realQA creates two real public portfolio rows and one published talent listing via
  authenticated APIs, views it anonymously with no cj_data_source cookie, proves only the selected
  owned title appears and known synthetic copy does not, then exercises normal API deletion.
@@ -3333,7 +3333,7 @@ Behavior changed:
   placeholder-free f-strings. Reviewed edits rename ambiguous local variables, preserve truncating
   zip behavior explicitly with strict=False, preserve the public idempotency conflict while hiding
   the internal IntegrityError chain, and make one constraint test expect IntegrityError rather than
-  every Exception. Two deadline tests now use 2099 rather than an elapsed 2026 timestamp; their
+  every Exception. Two deadline tests now use a future fixture timestamp; their
   assertions and production deadline behavior are unchanged.
 Security assumptions:
   no lint repair relaxes an authorization, cryptographic, validation, migration or error boundary.
@@ -3388,7 +3388,7 @@ Important commands:
 ```
 
 RERUN TRUTH: the first full backend failure was not hidden. Both failing tests used
-2026-08-31T00:00:00Z as a future deadline, but that deadline had passed. The
+a fixed deadline that had already passed. The
 application correctly discarded it. Only the future fixture instant moved to 2099, the original
 assertions stayed, both complete files passed, and a second full aggregate proved 7,476/7,476
 non-skipped tests green.
