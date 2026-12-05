@@ -1,19 +1,16 @@
 # CreatorJobs
 
-CreatorJobs is a hiring marketplace for creator teams and freelance talent.
-Video editors, thumbnail designers, and other creative specialists can find
-roles and apply with their portfolios. Hiring teams can publish job briefs,
-review applicants, and coordinate interviews in one workspace.
+CreatorJobs is the pre-launch hiring marketplace behind ByteSized Careers. I founded ByteSized Careers to help creative job seekers meet freelance recruiters whose requirements fit their skills and goals.
 
-CreatorJobs is in pre-launch development. The deployed [ByteSized Careers early-access app](https://bytesizedcareers.com/early-access) collects registrations through a separate product.
+**Hundreds signed up for early access.** I run a concierge matching service for those users. I compare the candidate’s role preferences and the recruiter’s brief, then make the introduction when the requirements align.
 
-[Product walkthrough](docs/REVIEWER_GUIDE.md#product-walkthrough) ·
-[Run locally](docs/local-auth-testing.md) ·
-[Browse the source](#repository-map)
+**[Read the founder case study](https://guhanp09.github.io/project-portfolio/bytesized-careers/)** · [Try the matching tutorial](https://guhanp09.github.io/project-portfolio/bytesized-careers/#tutorial) · [Live early access](https://bytesizedcareers.com/early-access)
 
-![CreatorJobs job board with search filters and sample roles for video editors and podcast producers](docs/screenshots/job-discovery.png)
+[![ByteSized Careers case study showing the concierge matching exercise](https://guhanp09.github.io/project-portfolio/assets/previews/bytesized-careers.png)](https://guhanp09.github.io/project-portfolio/bytesized-careers/)
 
-*Job discovery on the local app with synthetic listings.*
+I designed and built job posting, portfolios, application review and interview coordination for the self-serve marketplace. The separate early-access app captures role interests and contact preferences through a resumable, email-verified flow.
+
+[Product walkthrough](docs/REVIEWER_GUIDE.md#product-walkthrough) · [Run locally](docs/local-auth-testing.md) · [Browse the source](#repository-map)
 
 ## What you can do
 
@@ -25,6 +22,10 @@ CreatorJobs is in pre-launch development. The deployed [ByteSized Careers early-
 | Prepare a job draft | Start from pasted text or a supported public URL, resolve missing details with the Draft Assistant, and review the draft before publishing. |
 
 Explore the [recruiter workspace and Draft Assistant screens](docs/REVIEWER_GUIDE.md#product-walkthrough).
+
+![CreatorJobs job board with search filters and sample roles for video editors and podcast producers](docs/screenshots/job-discovery.png)
+
+*Job discovery on the local app with synthetic listings.*
 
 ## Architecture
 
